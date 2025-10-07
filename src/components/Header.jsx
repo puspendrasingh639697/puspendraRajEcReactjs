@@ -1,9 +1,9 @@
+
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-
-
 import AccountUser from '../pages/AccountUser';
 import Card from './Card';
+import MegaMenupags from '../pages/MegaMenupags'; 
 
 const Header = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -13,8 +13,8 @@ const Header = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isCartOpen, setIsCartOpen] = useState(false);
     const [isAccountDrawerOpen, setIsAccountDrawerOpen] = useState(false);
+    const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
 
-    // Handle scroll effect
     useEffect(() => {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 50);
@@ -40,13 +40,12 @@ const Header = () => {
         "Home Page (RTL)",
     ];
 
-    // Improved cart dropdown handlers
+    // Cart handlers
     const handleCartMouseEnter = () => {
         setIsCartOpen(true);
     };
 
     const handleCartMouseLeave = () => {
-        // Small delay to allow moving to dropdown
         setTimeout(() => {
             setIsCartOpen(false);
         }, 100);
@@ -60,8 +59,19 @@ const Header = () => {
         setIsCartOpen(false);
     };
 
+    // Mega Menu handlers
+    const handleMegaMenuMouseEnter = () => {
+        setIsMegaMenuOpen(true);
+    };
+
+    const handleMegaMenuMouseLeave = () => {
+        setTimeout(() => {
+            setIsMegaMenuOpen(false);
+        }, 100);
+    };
+
     return (
-        <header className="sticky top-0 z-40"> {/* Reduced z-index for header */}
+        <header className="sticky top-0 z-40">
             
             {/* Top Bar */}
             <div className={`hidden lg:block transition-all duration-300 ${
@@ -186,7 +196,7 @@ const Header = () => {
                             <span className="text-xs text-gray-500 group-hover:text-green-600 transition-colors">Profile</span>
                         </div>
 
-                        {/* Cart - IMPROVED WITH BETTER HANDLERS */}
+                        {/* Cart */}
                         <div 
                             className="flex flex-col items-center group cursor-pointer relative"
                             onMouseEnter={handleCartMouseEnter}
@@ -196,7 +206,7 @@ const Header = () => {
                             <span className="text-xs text-gray-500 group-hover:text-green-600 transition-colors">Cart</span>
                             <div className="absolute -top-1 -right-1 inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-red-500 border-2 border-white rounded-full">3</div>
                             
-                            {/* Cart Dropdown with improved positioning */}
+                            {/* Cart Dropdown */}
                             {isCartOpen && (
                                 <div className="absolute right-0 top-full mt-2 z-50">
                                     <Card
@@ -313,7 +323,32 @@ const Header = () => {
                         <Link to="/aboutPage" className="hover:text-green-600 transition-colors py-2">About</Link>
                         <Link to="/shop" className="hover:text-green-600 transition-colors py-2">Shop</Link>
                         <Link to="/vendors" className="hover:text-green-600 transition-colors py-2">Vendors</Link>
-                        <Link to="/megamenu" className="hover:text-green-600 transition-colors py-2">Mega Menu</Link>
+                        
+                        {/* Mega Menu Link with Full-Page Dropdown */}
+                        <div 
+                            className="relative h-full flex items-center"
+                            onMouseEnter={handleMegaMenuMouseEnter}
+                            onMouseLeave={handleMegaMenuMouseLeave}
+                        >
+                            <div className="flex items-center space-x-1 hover:text-green-600 transition-colors py-2 cursor-pointer">
+                                <span>Mega Menu</span>
+                                <svg className="h-4 w-4 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </div>
+
+                            {/* Full-Page Mega Menu */}
+                            {isMegaMenuOpen && (
+                                <div 
+                                    className="fixed inset-0 top-16 z-50"
+                                    onMouseEnter={handleMegaMenuMouseEnter}
+                                    onMouseLeave={handleMegaMenuMouseLeave}
+                                >
+                                    <MegaMenupags />
+                                </div>
+                            )}
+                        </div>
+                        
                         <Link to="/blog" className="hover:text-green-600 transition-colors py-2">Blog</Link>
                         <Link to="/contact" className="hover:text-green-600 transition-colors py-2">Contact</Link>
                     </nav>
@@ -350,6 +385,7 @@ const Header = () => {
                             <Link to="/shop" className="text-gray-700 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium text-center border" onClick={() => setIsMobileMenuOpen(false)}>Shop</Link>
                             <Link to="/deals" className="text-gray-700 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium text-center border" onClick={() => setIsMobileMenuOpen(false)}>Deals</Link>
                             <Link to="/categories" className="text-gray-700 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium text-center border" onClick={() => setIsMobileMenuOpen(false)}>Categories</Link>
+                            <Link to="/megamenu" className="text-gray-700 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium text-center border" onClick={() => setIsMobileMenuOpen(false)}>Mega Menu</Link>
                             <Link to="/aboutPage" className="text-gray-700 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium text-center border" onClick={() => setIsMobileMenuOpen(false)}>About</Link>
                             <button 
                                 onClick={() => {
@@ -375,3 +411,6 @@ const Header = () => {
 };
 
 export default Header;
+
+
+
