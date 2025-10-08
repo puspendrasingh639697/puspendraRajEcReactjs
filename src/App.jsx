@@ -12,6 +12,7 @@ import Simpleimage from "./pages/Simpleimage";
 import FooterPages from "./components/FooterPages";
 import MegaMenupags from "./pages/MegaMenupags";
 import Wishlist from "./components/Wishlist";
+import MyAccount from "./components/MyAccount";
 
 function App() {
   const [wishlist, setWishlist] = useState([]);
@@ -71,6 +72,7 @@ function App() {
         <Route path="/megamenu" element={<MegaMenupags />} />
 
         {/* Account related routes */}
+        <Route path="/my-account" element={<MyAccount />} />
         <Route path="/account" element={<div>My Account Page</div>} />
         <Route path="/orders" element={<div>My Orders Page</div>} />
 

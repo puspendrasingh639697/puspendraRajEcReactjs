@@ -82,7 +82,11 @@ const Header = () => {
                     {/* Left Links */}
                     <div className="flex space-x-4">
                         <Link to="/aboutPage" className="hover:text-green-600 transition">About Us</Link>
-                        <Link to="/account" className="hover:text-green-600 transition">My Account</Link>
+                        <Link to="/my-account" className="hover:text-green-600 transition">
+                        
+                        My Account
+                        
+                        </Link>
                         <Link to="/wishlist" className="hover:text-green-600 transition">Wishlist</Link>
                         <Link to="/tracking" className="hover:text-green-600 transition">Order Tracking</Link>
                     </div>
